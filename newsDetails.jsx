@@ -51,6 +51,96 @@ const fallbackNewsData = [
   },
 ];
 
+useEffect(() => {
+  const controller = new AbortController();
+
+  const loadNews = async () => {
+    setLoading(true);
+    setServerError("");
+
+    try {
+      const res = await fetch("/api/news", {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+        signal: controller.signal,
+      });
+
+      // HTTP Error Handling
+      if (!res.ok) {
+        throw new Error(
+          `Server Error: ${res.status} ${res.statusText}`
+        );
+      }
+
+      // JSON Parsing Error Handling
+      let payload;
+
+      try {
+        payload = await res.json();
+      } catch {
+        throw new Error("Invalid server response.");
+      }
+
+      // Validate API Response
+      const liveItems = Array.isArray(payload?.data)
+        ? payload.data
+        : Array.isArray(payload)
+          ? payload
+          : null;
+
+      if (!liveItems) {
+        throw new Error("Invalid news data received.");
+      }
+
+      const backup = fallbackNewsData.map(normalizeNews);
+      const live = liveItems.map(normalizeNews);
+
+      // Live data gets priority over fallback data
+      const unique = new Map();
+
+      [...live, ...backup].forEach((item) => {
+        if (!unique.has(item.id)) {
+          unique.set(item.id, item);
+        }
+      });
+
+      setNewsData([...unique.values()]);
+
+    } catch (error) {
+      if (error.name === "AbortError") return;
+
+      console.error("News API Error:", error);
+
+      // Show fallback data
+      setNewsData(fallbackNewsData.map(normalizeNews));
+
+      // User-friendly error messages
+      if (!navigator.onLine) {
+        setServerError(
+          "No internet connection. Showing offline news."
+        );
+      } else {
+        setServerError(
+          "Unable to load latest news. Showing available news instead."
+        );
+      }
+
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  };
+
+  loadNews();
+
+  return () => {
+    controller.abort();
+  };
+}, [retryCount]);
+
 const normalizeNews = (item, index) => {
   const title = item.title || "Untitled News";
   const description =
