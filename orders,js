@@ -1,11 +1,18 @@
+
 import express from "express";
+import mongoose from "mongoose";
 import WarrantyClaim from "../models/WarrantyClaim.js";
 
 const router = express.Router();
 
+// Normalize a single photo object
 const normalizePhotoObject = (photo) => {
-  if (!photo || typeof photo !== "object") return null;
+  if (!photo || typeof photo !== "object" || Array.isArray(photo)) {
+    return null;
+  }
+
   const { name, type, mimeType, dataUrl } = photo;
+
   return {
     name: name || null,
     mimeType: mimeType || type || null,
@@ -13,68 +20,208 @@ const normalizePhotoObject = (photo) => {
   };
 };
 
+// Normalize all uploaded photos
 const normalizePhotos = (photos) => {
-  if (!photos || typeof photos !== "object") return {};
+  if (!photos || typeof photos !== "object" || Array.isArray(photos)) {
+    return {
+      problem: [],
+      warranty: null,
+      invoice: null,
+      serial: null,
+    };
+  }
+
   return {
     problem: Array.isArray(photos.problem)
       ? photos.problem.map(normalizePhotoObject).filter(Boolean)
       : [],
+
     warranty: normalizePhotoObject(photos.warranty),
     invoice: normalizePhotoObject(photos.invoice),
     serial: normalizePhotoObject(photos.serial),
   };
 };
 
-router.post("/claims", async (req, res) => {
-  console.log("[Warranty Claim] POST /claims received:", {
-    bodyKeys: Object.keys(req.body || {}),
-    contentType: req.headers["content-type"],
-    hasPhotos: Boolean(req.body?.photos),
+// Standard error response
+const sendError = (res, status, message) => {
+  return res.status(status).json({
+    success: false,
+    error: message,
   });
+};
 
+// Validate required fields
+const validateClaim = (body) => {
+  const requiredFields = [
+    "productName",
+    "modelNo",
+    "invoiceNo",
+    "customerEmail",
+  ];
+
+  for (const field of requiredFields) {
+    if (
+      typeof body[field] !== "string" ||
+      !body[field].trim()
+    ) {
+      return `${field} is required`;
+    }
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(body.customerEmail.trim())) {
+    return "Please provide a valid email address";
+  }
+
+  if (
+    body.reasons !== undefined &&
+    !Array.isArray(body.reasons)
+  ) {
+    return "Reasons must be an array";
+  }
+
+  return null;
+};
+
+// ============================================
+// CREATE WARRANTY CLAIM
+// POST /claims
+// ============================================
+
+router.post("/claims", async (req, res) => {
   try {
     const body = req.body || {};
+
+    console.log("[Warranty Claim] POST /claims received:", {
+      bodyKeys: Object.keys(body),
+      contentType: req.headers["content-type"],
+      hasPhotos: Boolean(body.photos),
+    });
+
+    // Validate request body
+    const validationError = validateClaim(body);
+
+    if (validationError) {
+      return sendError(res, 400, validationError);
+    }
+
+    // Create warranty claim
     const claim = await WarrantyClaim.create({
-      productName: body.productName,
-      modelNo: body.modelNo,
-      invoiceNo: body.invoiceNo,
+      productName: body.productName.trim(),
+      modelNo: body.modelNo.trim(),
+      invoiceNo: body.invoiceNo.trim(),
+
       customerName:
-        body.customerName ||
-        body.name ||
-        body.customerEmail?.split("@")[0] ||
+        body.customerName?.trim() ||
+        body.name?.trim() ||
+        body.customerEmail.split("@")[0] ||
         "Customer",
-      customerEmail: body.customerEmail,
-      contactPhone: body.contactPhone || body.phone,
-      address: body.address,
+
+      customerEmail: body.customerEmail.trim().toLowerCase(),
+
+      contactPhone:
+        body.contactPhone?.trim() ||
+        body.phone?.trim() ||
+        undefined,
+
+      address: body.address?.trim() || undefined,
+
       purchaseDate: body.purchaseDate || undefined,
-      reasons: Array.isArray(body.reasons) ? body.reasons : [],
-      description: body.description || body.mainIssue,
+
+      reasons: Array.isArray(body.reasons)
+        ? body.reasons
+        : [],
+
+      description:
+        body.description?.trim() ||
+        body.mainIssue?.trim() ||
+        "",
+
       severity: body.severity || "Medium",
+
       photos: normalizePhotos(body.photos),
+
       status: "Pending",
     });
 
-    console.log("[Warranty Claim] saved claim:", {
+    console.log("[Warranty Claim] Claim created:", {
       claimId: claim.claimId,
       id: claim._id,
     });
-    res.status(201).json({ success: true, data: claim });
+
+    return res.status(201).json({
+      success: true,
+      message: "Warranty claim submitted successfully",
+      data: claim,
+    });
   } catch (error) {
-    console.error("[Warranty Claim] create error:", error);
-    res.status(400).json({ success: false, error: error.message });
+    console.error("[Warranty Claim] Create error:", error);
+
+    // Mongoose validation errors
+    if (error.name === "ValidationError") {
+      return sendError(res, 400, error.message);
+    }
+
+    // Duplicate key errors
+    if (error.code === 11000) {
+      return sendError(
+        res,
+        409,
+        "A warranty claim with this information already exists"
+      );
+    }
+
+    return sendError(
+      res,
+      500,
+      "Unable to submit warranty claim"
+    );
   }
 });
 
+// ============================================
+// GET WARRANTY CLAIM BY CLAIM ID
+// GET /claims/:claimId
+// ============================================
+
 router.get("/claims/:claimId", async (req, res) => {
   try {
+    const { claimId } = req.params;
+
+    if (!claimId || !claimId.trim()) {
+      return sendError(res, 400, "Claim ID is required");
+    }
+
+    const conditions = [
+      { claimId },
+    ];
+
+    // Only query MongoDB _id when it is a valid ObjectId
+    if (mongoose.isValidObjectId(claimId)) {
+      conditions.push({ _id: claimId });
+    }
+
     const claim = await WarrantyClaim.findOne({
-      $or: [{ claimId: req.params.claimId }, { _id: req.params.claimId }],
+      $or: conditions,
     });
-    if (!claim)
-      return res.status(404).json({ success: false, error: "Claim not found" });
-    res.json({ success: true, data: claim });
+
+    if (!claim) {
+      return sendError(res, 404, "Claim not found");
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: claim,
+    });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    console.error("[Warranty Claim] Fetch error:", error);
+
+    return sendError(
+      res,
+      500,
+      "Unable to retrieve warranty claim"
+    );
   }
 });
 
