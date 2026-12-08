@@ -67,13 +67,6 @@ const categoryCards = [
       "https://unboxtools.com/wp-content/uploads/2024/04/Kobmax-5-Inch-Angle-Grinder-1500W-125mm-Kxt50C-300x300.jpg",
   },
   {
-    id: "measuring-tools",
-    name: "Measuring Tools",
-    count: 57,
-    image:
-      "https://unboxtools.com/wp-content/uploads/2024/06/01-Alpha-4-Inch-46-Grit-Gc-Wheel-100-Mm-1-300x300.png",
-  },
-  {
     id: "power-tools",
     name: "Power Tools",
     count: 146,
