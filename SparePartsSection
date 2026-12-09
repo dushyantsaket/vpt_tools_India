@@ -9,6 +9,7 @@ const spareParts = [
   { id: 'welding', name: 'Welding Machine Spare',      count: 42,  icon: Zap,      accent: '#d97706' },
 ];
 
+
 const SparePartsSection = () => {
   return (
     <section style={{ padding: '56px 0', background: '#f9fafb', borderTop: '1px solid #f0f0f0' }}>
