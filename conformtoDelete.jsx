@@ -17,11 +17,13 @@ useEffect(() => {
         signal: controller.signal,
       });
 
+      
       // HTTP Error Handling
       if (!res.ok) {
         throw new Error(
           `Server Error: ${res.status} ${res.statusText}`
         );
+        
       }
 
       // JSON Parsing Error Handling
