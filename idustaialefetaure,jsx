@@ -5,7 +5,8 @@ import { useLanguage } from "../context/LanguageContext";
 const Hero = () => {
   const { strings } = useLanguage();
 
-  return (
+  return 
+(
     <section id="home" className="hero-section">
       {/* ── Video background ── */}
       <video
