@@ -80,6 +80,7 @@ const Register = () => {
     } catch (err) {
       setServerError(err.response?.data?.error || "Something went wrong.");
     }
+    
   };
 
   return (
