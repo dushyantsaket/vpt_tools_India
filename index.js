@@ -4,6 +4,7 @@ import mime from "mime-types";
 
 export async function handler(event) {
   const baseDir = process.cwd();
+  
 
   const requestedPath = decodeURIComponent(event.rawPath || "/");
 
