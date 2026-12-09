@@ -42,4 +42,5 @@ export async function handler(event) {
     body: content,
     isBase64Encoded: true,
   };
+  
 }
