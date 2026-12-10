@@ -9,6 +9,7 @@ const Login = () => {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
+    otp: "",
   });
 
   const [serverError, setServerError] = useState("");
