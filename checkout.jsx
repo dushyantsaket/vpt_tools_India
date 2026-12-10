@@ -10,6 +10,8 @@ export default function CheckoutModal({ open, onClose, course, onCheckout }) {
   useEffect(() => {
     if (!open) {
       setTouched({ name: false, mobile: false });
+          document.addEventListener("keydown", onKey);
+
       return;
     }
     const onKey = (e) => e.key === "Escape" && onClose();
