@@ -173,6 +173,17 @@ export default function CheckoutModal({ open, onClose, course, onCheckout }) {
           </div>
         </div>
 
+          // Your API delete request here
+   <div className="flex justify-center">
+        <GoogleLogin
+          onSuccess={handleGoogleSuccess}
+          onError={() => {
+            setServerError("Google authentication failed.");
+          }}
+          theme="filled_blue"
+          text="continue_with"
+        />
+
         <div className="p-5 border-t border-gray-200 dark:border-gray-800 flex gap-3">
           <button
             onClick={onClose}
