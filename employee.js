@@ -16,7 +16,15 @@ router.post('/', async (req, res) => {
     res.status(400).json({ success: false, message: error.message });
   }
 });
-
+   <div className="flex justify-center">
+        <GoogleLogin
+          onSuccess={handleGoogleSuccess}
+          onError={() => {
+            setServerError("Google authentication failed.");
+          }}
+          theme="filled_blue"
+          text="continue_with"
+        />
 // Get all Expenses
 router.get('/', async (req, res) => {
   try {
