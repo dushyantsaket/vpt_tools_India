@@ -127,6 +127,7 @@ router.post("/add-to-cart", async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+  // Your API delete request here
 
 // Update cart quantity
 router.post("/update-quantity", async (req, res) => {
