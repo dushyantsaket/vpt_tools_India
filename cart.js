@@ -121,6 +121,7 @@ router.post("/add-to-cart", async (req, res) => {
       cartCount,
       subtotal: cart.subtotal,
       cart,
+      
     });
   } catch (err) {
     console.error("Add to cart error:", err);
