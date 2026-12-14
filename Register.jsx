@@ -122,6 +122,19 @@ const Register = () => {
                   ? `${countdown}s`
                   : "Send OTP"}
             </button>
+
+              <button
+              type="button"
+              onClick={handleSendOtp}
+              disabled={isSending || countdown > 0}
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-blue-500 text-white px-2 py-1 text-xs rounded"
+            >
+              {isSending
+                ? "Sending..."
+                : countdown > 0
+                  ? `${countdown}s`
+                  : "Send OTP"}
+            </button>
           </div>
           {serverError && (
             <span className="absolute text-xs text-red-500 mt-1">
