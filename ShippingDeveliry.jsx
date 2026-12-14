@@ -14,6 +14,10 @@ const sections = [
   "Delivery FAQs",
     "Lost Packages",
   "Delivery FAQs",
+    "Lost Packages",
+  "Delivery FAQs",
+    "Lost Packages",
+  "Delivery FAQs",
 ];
 
 export default function ShippingDeliveryPolicy() {
