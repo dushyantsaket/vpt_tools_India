@@ -145,6 +145,7 @@ const Register = () => {
 
         {otpSent && (
           <div className="relative mb-3">
+                  <h2 className="text-center text-2xl font-semibold mb-3">Register</h2>
             <label className="block mb-1 font-bold">Enter OTP</label>
             <div className="relative">
               <input
