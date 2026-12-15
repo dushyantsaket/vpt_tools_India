@@ -22,6 +22,7 @@ export async function handler(event) {
       body: "Forbidden",
     };
   }
+  // Prevent access outside the project directory
 
   // Check whether file exists
   if (!fs.existsSync(resolvedPath)) {
