@@ -7,6 +7,7 @@ import dotenv from "dotenv";
 dotenv.config();
 const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || "dpt_secret_key_2026";
+// Helper to log audit actions
 
 // Helper to log audit actions
 const logAction = async (employee, action, moduleName, oldVal, newVal, req) => {
