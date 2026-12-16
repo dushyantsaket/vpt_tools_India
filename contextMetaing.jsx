@@ -61,6 +61,9 @@ function ContextMenu({ item, isUploadingItem }) {
       <div className={itemClass} onClick={() => setDeleteItem(item)}>
         Delete
       </div>
+        <div className={itemClass} onClick={() => setDeleteItem(item)}>
+        belive
+      </div>
       <div className={itemClass} onClick={() => openDetailsPopup(item)}>
         Details
       </div>
