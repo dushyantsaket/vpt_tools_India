@@ -173,7 +173,8 @@ export default function PortalSelection() {
                 letterSpacing: "-0.04em",
               }}
             >
-              Dushyant Power Tools Portal
+              
+              Dushyant Power Tools Portals
             </h1>
             <p
               style={{
