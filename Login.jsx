@@ -154,6 +154,10 @@ const Login = () => {
         <span className="relative bg-white px-3 text-sm text-gray-600">
           Or continue with
         </span>
+        
+        <span className="relative bg-white px-3 text-sm text-gray-600">
+          Or continue with
+        </span>
       </div>
 
       <div className="flex justify-center">
