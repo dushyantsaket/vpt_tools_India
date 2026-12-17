@@ -399,6 +399,11 @@ router.get("/users", async (req, res) => {
       filter.$or = orFilter;
       customerFilter.$or = orFilter;
     }
+const parsePaging = (query) => {
+  const page = Math.max(Number(query.page || 1), 1);
+  const limit = Math.min(Math.max(Number(query.limit || 20), 1), 5000);
+  return { page, limit, skip: (page - 1) * limit };
+};
 
     const [users, customers, totalUsers, totalCustomers] = await Promise.all([
       User.find(filter)
