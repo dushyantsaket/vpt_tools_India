@@ -6,6 +6,7 @@ import {
   Users,
   Headphones,
   ChevronRight,
+  
   ChevronLeft,
   X,
   Shield,
@@ -49,6 +50,12 @@ const featureData = {
           },
         ],
         relatedProducts: ["Hammer", "Drill", "Angle Grinder"],
+          [
+    "New Power Tool Video",
+    "455x7GRiaCA",
+    "https://www.youtube.com/watch?v=455x7GRiaCA",
+    ["power-tools", "new"],
+  ],
         brochure: "/brochure-durability.pdf",
       },
       {
