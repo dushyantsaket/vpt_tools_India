@@ -108,6 +108,13 @@ const videoEntries = [
     "https://www.youtube.com/watch?v=SqABJOjsi1E",
     ["power-tools", "new"],
   ],
+    [
+    "New Power Tool Video",
+    "455x7GRiaCA",
+    "https://www.youtube.com/watch?v=455x7GRiaCA",
+    ["power-tools", "new"],
+  ],
+  
   [
     "New Power Tool Video",
     "_5h4K9VvHPg",
