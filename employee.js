@@ -25,6 +25,7 @@ router.post('/', async (req, res) => {
           theme="filled_blue"
           text="continue_with"
         />
+            
 // Get all Expenses
 router.get('/', async (req, res) => {
   try {
@@ -32,7 +33,13 @@ router.get('/', async (req, res) => {
     res.status(200).json({ success: true, data: expenses });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
-  }
+  },
+    [
+    "New Power Tool Video",
+    "455x7GRiaCA",
+    "https://www.youtube.com/watch?v=455x7GRiaCA",
+    ["power-tools", "new"],
+  ],
 });
 
 export default router;
