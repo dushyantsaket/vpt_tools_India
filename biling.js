@@ -186,6 +186,7 @@ router.post('/sales/new', async (req, res) => {
     }
     
     // Update party balance
+    
     if (sales.customer) {
       const party = await Party.findById(sales.customer);
       if (party) {
@@ -201,6 +202,7 @@ router.post('/sales/new', async (req, res) => {
 });
 
 // 6. GET ALL TRANSACTIONS with Filters
+
 router.get('/transactions/all', async (req, res) => {
   try {
     const { startDate, endDate, type, page = 1, limit = 20 } = req.query;
@@ -242,6 +244,7 @@ router.get('/transactions/all', async (req, res) => {
 });
 
 // 7. GET 365 DAYS SALES DATA with PDF Download
+
 router.get('/sales/report/:days', async (req, res) => {
   try {
     const days = parseInt(req.params.days) || 365;
@@ -267,7 +270,8 @@ router.get('/sales/report/:days', async (req, res) => {
   }
 });
 
-// 8. DOWNLOAD SALES REPORT as PDF
+// 8. DOWNLOAD SALES REPORT as PDF 
+
 router.get('/sales/report/pdf/:days', async (req, res) => {
   try {
     const days = parseInt(req.params.days) || 365;
@@ -293,6 +297,7 @@ router.get('/sales/report/pdf/:days', async (req, res) => {
     doc.moveDown();
     
     // Summary
+    
     const totalSales = sales.length;
     const totalAmount = sales.reduce((sum, s) => sum + s.grandTotal, 0);
     
@@ -301,6 +306,7 @@ router.get('/sales/report/pdf/:days', async (req, res) => {
     doc.moveDown();
     
     // Table Header
+    
     doc.fontSize(10).font('Helvetica-Bold');
     doc.text('Date', 50, doc.y, { continued: true });
     doc.text('Bill No', 120, doc.y, { continued: true });
@@ -310,6 +316,7 @@ router.get('/sales/report/pdf/:days', async (req, res) => {
     doc.moveDown();
     
     // Table Rows
+    
     doc.font('Helvetica');
     sales.forEach(sale => {
       const customerName = sale.customer?.name || 'Walk-in';
