@@ -10,7 +10,7 @@ mongoose.connect(uri)
     console.log("MongoDB Connection Successful!");
     const handleSubmit = async (e) => {
   e.preventDefault();
-
+  "mongodb://localhost:27017/dushyant_power_tools"
   setLoading(true);
   setServerError("");
 
