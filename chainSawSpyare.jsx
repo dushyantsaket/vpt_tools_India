@@ -11,6 +11,8 @@
   "filters": {
     "sortBy": [
       { "label": "Popularity", "url": "https://sparepartwala.in/product-category/chainsaw-spare-parts/?orderby=popularity" },
+            { "label": "Popularity", "url": "https://sparepartwala.in/product-category/chainsaw-spare-parts/?orderby=popularity" },
+
       { "label": "Average rating", "url": "https://sparepartwala.in/product-category/chainsaw-spare-parts/?orderby=rating" },
       { "label": "Newness", "url": "https://sparepartwala.in/product-category/chainsaw-spare-parts/?orderby=date" },
       { "label": "Price: low to high", "url": "https://sparepartwala.in/product-category/chainsaw-spare-parts/?orderby=price" },
