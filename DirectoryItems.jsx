@@ -20,6 +20,7 @@ function DirectoryItem({ item, uploadProgress }) {
     handleContextMenu,
     getFileIcon,
     isUploading,
+     isUploading,
   } = useDirectoryContext();
 
   function renderFileIcon(iconString) {
