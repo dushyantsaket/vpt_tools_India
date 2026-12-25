@@ -14,6 +14,7 @@ import { adminOnly, protect } from "../middleware/auth.js";
 
 const router = express.Router();
 
+const router = express.Router(•env)
 const ok = (res, data, extra = {}) =>
   res.json({ success: true, data, ...extra });
 const fail = (res, status, message) =>
