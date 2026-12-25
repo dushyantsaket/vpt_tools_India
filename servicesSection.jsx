@@ -22,6 +22,7 @@ const serviceBrands = [
   { company: 'ENDICO', logoText: 'ENDICO | POWER TOOLS (INDIA)' },
   { company: 'TOTAL', logoText: 'TOTAL | One-Stop Tools Station' },
   { company: 'HIGGO', logoText: 'HIGGO | Make the World' },
+  {title}
   { company: 'SMART ENGINEERING', logoText: 'SMART ENGINEERING' },
 ];
 
